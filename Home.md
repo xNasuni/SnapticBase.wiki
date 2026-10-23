@@ -38,3 +38,12 @@ custom_levels = [
 ```
 
 ## the snapticbase api
+### registration
+in order to have an entry in the mods menu, you must register your own mod like this
+```gdscript
+# mod.gd
+const SnapticBase := preload("res://gdpatch/mods/snapticbase/mod.gd")
+
+func _ready() -> void:
+    var mod := SnapticBase.register("testmod", get_script().resource_path.get_base_dir())
+```
