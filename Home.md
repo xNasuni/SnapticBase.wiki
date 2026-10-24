@@ -55,7 +55,7 @@ the values are saved for you as soon as they're modified at `user://snaptic/sett
 
 ```gdscript
 func _ready() -> void:
-    ...SnapticBase.register...
+    SnapticBase.register(...)
     var store = SnapticBase.settings("testmod")
     store.define("enabled", true)
     store.define("player_color", Color(0.4, 0.8, 1.0))
