@@ -100,3 +100,93 @@ func _build_settings(panel) -> void:
     page.add_color("Player Color", "player_color")
     page.set_preview(my_preview_node)
 ```
+
+### assets
+
+```gdscript
+var beep = SnapticBase.load_asset(get_meta("mod").dir + "assets/beep.ogg")
+```
+
+| file | you get |
+|---|---|
+| `png` `jpg` `webp` | a texture |
+| `ogg` `mp3` `wav` (16 bit pcm) | an audio stream |
+| `txt` `json` `cfg` `md` | a string |
+| anything else | the raw bytes |
+
+it will return `null` and log an error if the file is missing or can't be read
+
+### main menu buttons
+
+```gdscript
+SnapticBase.add_menu_button("Example", _open_example)                  # below Play
+SnapticBase.add_menu_button_below("Example", _open_example, "Options") # below Options
+SnapticBase.add_menu_button_above("Example", _open_example, "Options") # above Options
+```
+
+### menu panels
+
+`create_panel` gives you a window in the game's menu style (the one the mods screen uses)
+you fill it with your own ui this just handles the frame the fading and the like buttons under
+
+```gdscript
+func _ready() -> void:
+    SnapticBase.add_menu_button("Example", _open_example)
+
+func _open_example() -> void:
+    if _panel == null:
+        _panel = SnapticBase.create_panel("Example")
+        _panel.content.add_child(Label.new())
+        _panel.add_back()
+        _panel.add_action("Refresh", _on_refresh)
+    _panel.open()
+```
+
+| | |
+|---|---|
+| `create_panel(title, size)` | `size` is optional but it's default is `Vector2(560, 300)` |
+| `content` | the frame's contents which is a `MarginContainer`, u add your own nodes to it, content is the primary tab |
+| `add_tab(text)` | adds a tab above the frame after the primary tab, it returns `tab: Control` which u add your nodes to it too |
+| `add_action(text, callback)` | adds a button under the frame, left to right in the order you add them |
+| `add_back()` | adds a button that closes the panel and it also gets called from the game's back input |
+| `style_button(button)` | gives your own buttons the game's menu cursor and click sounds |
+| `open()` / `close()` | fades the main menu out and the panel in, and back |
+| `closed` | signal emitted when the panel closes |
+
+the panel is yours and you can call `open()` again whenever you need it
+
+### editing scenes without needing to overwrite them
+
+`on_scene` calls your function for every instantiation of a scene once it's ready
+and also for instances that already exist when you register, so the order doesn't matter
+you can add or modify nodes from there, or add an entire packed scene where its like a bunch of objects
+
+```gdscript
+func _ready() -> void:
+    SnapticBase.on_scene("res://ui/menu_screen/menu_screen_ui.tscn", _on_menu)
+
+func _on_menu(root: Node) -> void:
+    root.find_child("Play", true, false).text = "Start"
+```
+
+### other
+
+```gdscript
+SnapticBase.VERSION         # "0.1.0"
+SnapticBase.mods            # registered mods in load order
+SnapticBase.get_mod("id")   # a registered mod's info or {} if it isn't loaded
+```
+
+```jsonc
+# registered mod's info structure:
+{
+    "id": string,
+    "dir": string,
+    "name": string,
+    "version": string,
+    "authors": string[],
+    "description": string,
+    "website": string,
+    "dependencies": string[],
+}
+```
