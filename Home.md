@@ -48,6 +48,15 @@ func _ready() -> void:
     var mod := SnapticBase.register("testmod", get_script().resource_path.get_base_dir())
 ```
 
+### misc util functions
+```gdscript
+const SnapticBase := preload("res://gdpatch/mods/snapticbase/mod.gd")
+
+SnapticBase.version_matches("0.1.5-beta", "0.1.x*") # true
+SnapticBase.version_matches("0.1.6", "0.1.x*")      # true
+SnapticBase.version_matches("0.2.1", "0.1.x")       # false
+```
+
 ### settings
 declare each setting once with a default. the default decides the type too
 currently supported types: `bool`, `String`, `float`, `int`, or `Color` (rgb no alpha)
@@ -172,7 +181,7 @@ func _on_menu(root: Node) -> void:
 ### other
 
 ```gdscript
-SnapticBase.VERSION         # "0.1.0"
+SnapticBase.VERSION         # "0.2.0"
 SnapticBase.mods            # registered mods in load order
 SnapticBase.get_mod("id")   # a registered mod's info or {} if it isn't loaded
 ```
