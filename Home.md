@@ -79,7 +79,7 @@ func _build_settings(panel) -> void:
 modify or read them back whenever:
 
 ```gdscript
-var store = SnapticBase.settings(get_meta("mod").id)
+var store = SnapticBase.settings("testmod")
 store.get_bool("enabled")
 store.get_string("greeting")
 store.get_number("volume")
